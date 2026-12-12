@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+
+  --color-foreground: var(--color-zinc-900);
+  --color-button-hover: var(--color-zinc-200);
+  --color-background: var(--color-zinc-100);
+  --color-background-hover: var(--color-zinc-200);
+  --color-border: var(--color-zinc-300);
+
+  --color-primary: var(--color-purple-500);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-indigo-600);
+
+  --background-image-primary-gradient: linear-gradient(90deg, var(--color-purple-500) 0%, var(--color-indigo-500) 100%);
+}
+
+@layer theme {
+  .dark {
+    --color-foreground: var(--color-zinc-100);
+    --color-button-hover: var(--color-zinc-800);
+    --color-background: var(--color-zinc-900);
+    --color-background-hover: var(--color-zinc-800);
+    --color-border: var(--color-zinc-700);
+  }
+}

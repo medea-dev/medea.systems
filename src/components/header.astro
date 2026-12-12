@@ -1,0 +1,32 @@
+---
+import LinkButton from './link-button.astro';
+import ThemeToggle from '../components/theme-toggle.astro';
+import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
+import { socialLinks } from '../config.ts';
+---
+
+<header class="flex items-center h-24 px-6 bg-background">
+  <div class="flex items-center justify-between w-full max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-4">
+      <a href="/" class="flex items-center gap-2 h-10">
+        <img src="/logotype-mixed-dark-text@64h.png" alt="Medea Logo" class="h-10 dark:hidden inline-flex" />
+        <img src="/logotype-mixed-light-text@64h.png" alt="Medea Logo" class="h-10 hidden dark:inline-flex" />
+      </a>
+
+    </div>
+
+    <div class="flex items-center gap-4">
+      <LinkButton variant="ghost" size="medium" href="/">Home</LinkButton>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <LinkButton variant="icon" href={socialLinks.discord}>
+        <IconBrandDiscord />
+      </LinkButton>
+      <LinkButton variant="icon" href={socialLinks.github}>
+        <IconBrandGithub size={24} />
+      </LinkButton>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

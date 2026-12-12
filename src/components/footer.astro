@@ -1,0 +1,43 @@
+---
+import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
+import { socialLinks } from '../config.ts';
+---
+
+<div class="py-12 px-6 flex flex-col gap-6 items-center text-center">
+  <div class="flex items-center gap-4">
+    <!-- Social Icons -->
+    <a
+      href={socialLinks.discord}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-foreground hover:text-primary transition-colors duration-200"
+      title="Medea Discord"
+    >
+      <IconBrandDiscord size={24} />
+    </a>
+
+    <a
+      href={socialLinks.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-foreground hover:text-primary transition-colors duration-200"
+      title="Medea GitHub"
+    >
+      <IconBrandGithub size={24} />
+    </a>
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <p class="text-xs">
+      Medea is an open-source project and is not affiliated with any company. All
+      trademarks are the property of their respective owners.
+    </p>
+
+    <p class="text-xs">
+      Talos, Talos Linux, Talos Hypervisor, and Talos Omni are trademarks or
+      registered trademarks of Sidero Labs, Inc., or its subsidiatries in the US
+      and other countries. We are not affiliated with, endorsed by or sponsored by
+      Sidero Labs, Inc..
+    </p>
+  </div>
+</div>

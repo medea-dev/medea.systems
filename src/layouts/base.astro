@@ -1,0 +1,20 @@
+---
+import '@fontsource/red-hat-text';
+import '@fontsource/red-hat-display';
+import '@fontsource/red-hat-display/800.css';
+import '../styles/global.css';
+
+import Head, { type Props as HeadProps } from '../components/head.astro';
+
+type Props = HeadProps & {
+}
+
+const { ...headProps } = Astro.props;
+---
+
+<html lang="en">
+  <Head {...headProps} />
+	<body class="font-sans text-foreground bg-background min-h-screen flex flex-col">
+    <slot />
+  </body>
+</html>

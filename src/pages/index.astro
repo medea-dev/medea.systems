@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/base.astro';
+import Header from '../components/header.astro';
+import Footer from '../components/footer.astro';
+import LinkButton from '../components/link-button.astro';
+import { socialLinks } from '../config.ts';
+---
+
+<BaseLayout>
+  <Header />
+
+  <main class="flex-1 text-white flex flex-col items-center justify-center gap-8 px-4">
+    <div class="flex flex-col gap-8 max-w-screen-xl w-full rounded-md px-8 md:px-4">
+      <div class="flex flex-col items-center gap-10 text-center">
+        <h2 class="font-display font-black text-5xl tracking-tight leading-tight">
+          Enterprise-grade Kubernetes,<br/>
+          <span class="text-primary">driven by the community.</span>
+        </h2>
+
+        <p class="text-xl max-w-2xl leading-relaxed tracking-tight">
+          Medea is an upcoming open-source, immutable, API-driven Linux
+          distribution designed to provide secure, reliable Kubernetes clusters
+          on bare metal.
+        </p>
+
+        <div class="flex items-center gap-4">
+          <LinkButton href={socialLinks.discord} variant="secondary">
+            Join our Discord
+          </LinkButton>
+
+          <LinkButton href={socialLinks.github} variant="outline">
+            Visit our GitHub
+          </LinkButton>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
