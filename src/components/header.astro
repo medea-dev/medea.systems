@@ -1,32 +1,31 @@
 ---
-import LinkButton from './link-button.astro';
-import ThemeToggle from '../components/theme-toggle.astro';
+import { buttonVariants } from '@/components/ui/button';
+import ThemeToggle from '@/components/theme-toggle.astro';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
-import { socialLinks } from '../config.ts';
-import { m } from '../paraglide/messages';
+import { m } from '@/paraglide/messages';
+import { socialLinks } from '@/config';
 ---
 
 <header class="flex items-center h-24 px-6 bg-background">
   <div class="flex items-center justify-between w-full max-w-screen-xl mx-auto">
     <div class="flex items-center gap-4">
-      <a href="/" class="flex items-center gap-2 h-10">
+      <a href="/" class={buttonVariants({ variant: 'ghost', size: 'lg' }) + " flex items-center gap-2 h-10 py-8"}>
         <img src="/logotype-mixed-dark-text@64h.png" alt="Medea Logo" class="h-10 dark:hidden inline-flex" />
         <img src="/logotype-mixed-light-text@64h.png" alt="Medea Logo" class="h-10 hidden dark:inline-flex" />
       </a>
-
     </div>
 
     <div class="flex items-center gap-4">
-      <LinkButton variant="ghost" size="medium" href="/">{m.shell_header_home()}</LinkButton>
+      <a href="/" class={buttonVariants({ variant: 'ghost' })}>{m.shell_header_home()}</a>
     </div>
 
-    <div class="flex items-center gap-4">
-      <LinkButton variant="icon" href={socialLinks.discord}>
-        <IconBrandDiscord />
-      </LinkButton>
-      <LinkButton variant="icon" href={socialLinks.github}>
-        <IconBrandGithub size={24} />
-      </LinkButton>
+    <div class="flex items-center gap-2 text-muted-foreground">
+      <a href={socialLinks.discord} class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+        <IconBrandDiscord class="size-6" />
+      </a>
+      <a href={socialLinks.github} class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+        <IconBrandGithub class="size-6" />
+      </a>
       <ThemeToggle />
     </div>
   </div>

@@ -1,13 +1,14 @@
 ---
 import { IconSun, IconMoon } from '@tabler/icons-astro';
+import { buttonVariants } from './ui/button';
 ---
 
 <button
   id="tt_btn"
-  class="bg-background hover:bg-button-hover transition-colors duration-200 size-10 flex items-center justify-center rounded-xl"
+  class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}
 >
-  <span class="hidden dark:inline-flex"><IconSun /></span>
-  <span class="inline-flex dark:hidden"><IconMoon /></span>
+  <span class="hidden dark:inline-flex"><IconSun class="size-6" /></span>
+  <span class="inline-flex dark:hidden"><IconMoon class="size-6" /></span>
 </button>
 
 <script is:inline>
