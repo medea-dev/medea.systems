@@ -1,7 +1,5 @@
 ---
-import BaseLayout from '../layouts/base.astro';
-import Header from '../components/header.astro';
-import Footer from '../components/footer.astro';
+import Shell from '@/layouts/shell.astro';
 import ParaglideMessage from '../components/paraglide-message.astro';
 import { m } from '../paraglide/messages';
 import { socialLinks } from '../config.ts';
@@ -9,40 +7,34 @@ import { buttonVariants } from '@/components/ui/button';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
 ---
 
-<BaseLayout>
-  <Header />
+<Shell>
+  <div class="flex flex-col gap-8 max-w-screen-xl w-full rounded-md px-8 md:px-4">
+    <div class="flex flex-col items-center gap-10 text-center">
+      <h2 class="font-display font-black text-5xl tracking-tight leading-tight">
+        <ParaglideMessage
+          message={m.page_home_hero_title}
+          markup={{
+            br: 'br',
+            em: { tag: 'span', attrs: { class: 'text-primary' } },
+          }}
+        />
+      </h2>
 
-  <main class="flex-1 flex flex-col items-center justify-center gap-8 px-4">
-    <div class="flex flex-col gap-8 max-w-screen-xl w-full rounded-md px-8 md:px-4">
-      <div class="flex flex-col items-center gap-10 text-center">
-        <h2 class="font-display font-black text-5xl tracking-tight leading-tight">
-          <ParaglideMessage
-            message={m.page_home_hero_title}
-            markup={{
-              br: 'br',
-              em: { tag: 'span', attrs: { class: 'text-primary' } },
-            }}
-          />
-        </h2>
+      <p class="text-xl max-w-2xl leading-relaxed tracking-tight">
+        {m.page_home_hero_subtitle()}
+      </p>
 
-        <p class="text-xl max-w-2xl leading-relaxed tracking-tight">
-          {m.page_home_hero_subtitle()}
-        </p>
+      <div class="flex items-center gap-4">
+        <a href={socialLinks.discord} class={buttonVariants({ variant: 'default', size: 'xl' }) + " font-bold!"}>
+          <IconBrandDiscord class="size-6" />
+          {m.page_home_hero_discord()}
+        </a>
 
-        <div class="flex items-center gap-4">
-          <a href={socialLinks.discord} class={buttonVariants({ variant: 'default', size: 'xl' }) + " font-bold!"}>
-            <IconBrandDiscord class="size-6" />
-            {m.page_home_hero_discord()}
-          </a>
-
-          <a href={socialLinks.github} class={buttonVariants({ variant: 'outline', size: 'xl' })}>
-            <IconBrandGithub class="size-6" />
-            {m.page_home_hero_github()}
-          </a>
-        </div>
+        <a href={socialLinks.github} class={buttonVariants({ variant: 'outline', size: 'xl' })}>
+          <IconBrandGithub class="size-6" />
+          {m.page_home_hero_github()}
+        </a>
       </div>
     </div>
-  </main>
-
-  <Footer />
-</BaseLayout>
+  </div>
+</Shell>
