@@ -1,0 +1,118 @@
+---
+/**
+ * Astro equivalent of `<ParaglideMessage>` from @inlang/paraglide-js-react.
+ *
+ * Renders a message's `.parts()` and maps each markup tag (e.g. `{#link}…{/link}`)
+ * to one of:
+ * - an HTML tag name: `'strong'`
+ * - an HTML tag with extra attributes: `{ tag: 'span', attrs: { class: 'text-primary' } }`
+ * - an Astro component, which receives `options` and `attributes` props and the
+ *   tag's contents as its default slot.
+ */
+import type { MessagePart } from '../paraglide/runtime';
+
+type MarkupMessage = {
+  parts: (inputs: any, options?: any) => MessagePart[];
+  readonly __paraglide?: { inputs: any; options: any; markup: Record<string, unknown> };
+};
+
+type MarkupNames<M> = M extends { readonly __paraglide?: { markup: infer K } }
+  ? keyof K & string
+  : string;
+
+type InputsOf<M> = M extends { parts: (inputs: infer I, ...rest: any[]) => any } ? I : never;
+
+type TagNode = {
+  type: 'tag';
+  name: string;
+  options: Record<string, unknown>;
+  attributes: Record<string, string | true>;
+  standalone: boolean;
+  children: Node[];
+};
+type Node = { type: 'text'; value: string } | TagNode;
+
+type HtmlRenderer = { tag: string; attrs?: Record<string, unknown> };
+type Renderer = string | HtmlRenderer | ((props: any) => any);
+
+interface Props<M extends MarkupMessage = MarkupMessage> {
+  message?: M;
+  inputs?: InputsOf<M>;
+  options?: { locale?: string };
+  /** Markup tag name → how to render it. */
+  markup?: Partial<Record<MarkupNames<M>, Renderer>>;
+  /** @internal used for recursion */
+  nodes?: Node[];
+}
+
+function toTree(parts: MessagePart[]): Node[] {
+  const root: Node[] = [];
+  const stack: Node[][] = [root];
+
+  for (const part of parts) {
+    const top = stack[stack.length - 1];
+
+    if (part.type === 'text') {
+      top.push({ type: 'text', value: part.value });
+      continue;
+    }
+
+    if (part.type === 'markup-end') {
+      if (stack.length > 1) stack.pop();
+      continue;
+    }
+
+    const node: TagNode = {
+      type: 'tag',
+      name: part.name,
+      options: part.options,
+      attributes: part.attributes,
+      standalone: part.type === 'markup-standalone',
+      children: [],
+    };
+    top.push(node);
+    if (part.type === 'markup-start') stack.push(node.children);
+  }
+
+  return root;
+}
+
+const { message, inputs = {}, options, markup = {} } = Astro.props;
+const nodes: Node[] = Astro.props.nodes ?? (message ? toTree(message.parts(inputs, options)) : []);
+const renderers = markup as Record<string, Renderer | undefined>;
+---
+
+{
+  nodes.map((node) => {
+    if (node.type === 'text') return node.value;
+
+    const renderer = renderers[node.name];
+
+    // unmapped tag → just render its contents
+    if (!renderer) return <Astro.self nodes={node.children} markup={markup} />;
+
+    // plain HTML tag → message attributes + configured attrs become real attributes
+    if (typeof renderer === 'string' || typeof renderer === 'object') {
+      const { tag: Tag, attrs = {} } =
+        typeof renderer === 'string' ? { tag: renderer } : (renderer as HtmlRenderer);
+
+      if (node.standalone) return <Tag {...node.attributes} {...attrs} />;
+
+      return (
+        <Tag {...node.attributes} {...attrs}>
+          <Astro.self nodes={node.children} markup={markup} />
+        </Tag>
+      );
+    }
+
+    const Tag = renderer;
+
+    if (node.standalone) return <Tag options={node.options} attributes={node.attributes} />;
+
+    return (
+      <Tag options={node.options} attributes={node.attributes}>
+        <Astro.self nodes={node.children} markup={markup} />
+      </Tag>
+    );
+  })
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "shell_header_home": "Home",
+
+  "page_home_hero_title": "Enterprise-grade Kubernetes,{#br/}{#em}driven by the community.{/em}",
+  "page_home_hero_subtitle": "Medea is an upcoming open-source, immutable, API-driven Linux distribution designed to provide secure, reliable Kubernetes clusters on bare metal.",
+  "page_home_hero_discord": "Join our Discord",
+  "page_home_hero_github": "Visit our GitHub",
+
+  "footer_copyright_medea": "Medea is an open-source project and is not affiliated with any company. All trademarks are the property of their respective owners.",
+  "footer_copyright_talos": "Talos, Talos Linux, Talos Hypervisor, and Talos Omni are trademarks or registered trademarks of Sidero Labs, Inc., or its subsidiaries in the US and other countries. We are not affiliated with, endorsed by or sponsored by Sidero Labs, Inc."
+}

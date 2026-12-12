@@ -3,6 +3,7 @@ import LinkButton from './link-button.astro';
 import ThemeToggle from '../components/theme-toggle.astro';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
 import { socialLinks } from '../config.ts';
+import { m } from '../paraglide/messages';
 ---
 
 <header class="flex items-center h-24 px-6 bg-background">
@@ -16,7 +17,7 @@ import { socialLinks } from '../config.ts';
     </div>
 
     <div class="flex items-center gap-4">
-      <LinkButton variant="ghost" size="medium" href="/">Home</LinkButton>
+      <LinkButton variant="ghost" size="medium" href="/">{m.shell_header_home()}</LinkButton>
     </div>
 
     <div class="flex items-center gap-4">
