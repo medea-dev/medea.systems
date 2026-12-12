@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/base.astro';
 import Header from '../components/header.astro';
 import Footer from '../components/footer.astro';
 import LinkButton from '../components/link-button.astro';
+import ParaglideMessage from '../components/paraglide-message.astro';
+import { m } from '../paraglide/messages';
 import { socialLinks } from '../config.ts';
 ---
 
@@ -13,23 +15,26 @@ import { socialLinks } from '../config.ts';
     <div class="flex flex-col gap-8 max-w-screen-xl w-full rounded-md px-8 md:px-4">
       <div class="flex flex-col items-center gap-10 text-center">
         <h2 class="font-display font-black text-5xl tracking-tight leading-tight">
-          Enterprise-grade Kubernetes,<br/>
-          <span class="text-primary">driven by the community.</span>
+          <ParaglideMessage
+            message={m.page_home_hero_title}
+            markup={{
+              br: 'br',
+              em: { tag: 'span', attrs: { class: 'text-primary' } },
+            }}
+          />
         </h2>
 
         <p class="text-xl max-w-2xl leading-relaxed tracking-tight">
-          Medea is an upcoming open-source, immutable, API-driven Linux
-          distribution designed to provide secure, reliable Kubernetes clusters
-          on bare metal.
+          {m.page_home_hero_subtitle()}
         </p>
 
         <div class="flex items-center gap-4">
           <LinkButton href={socialLinks.discord} variant="secondary">
-            Join our Discord
+            {m.page_home_hero_discord()}
           </LinkButton>
 
           <LinkButton href={socialLinks.github} variant="outline">
-            Visit our GitHub
+            {m.page_home_hero_github()}
           </LinkButton>
         </div>
       </div>
