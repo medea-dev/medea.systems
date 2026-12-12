@@ -6,6 +6,7 @@ import '@fontsource/red-hat-display/800.css';
 import '../styles/global.css';
 
 import Head, { type Props as HeadProps } from '../components/head.astro';
+import { getLocale } from '@/paraglide/runtime';
 
 export type Props = HeadProps & {
 }
@@ -13,7 +14,7 @@ export type Props = HeadProps & {
 const { ...headProps } = Astro.props;
 ---
 
-<html lang="en">
+<html lang={getLocale().toWellFormed()}>
   <Head {...headProps} />
 	<body class="font-sans text-foreground bg-background min-h-screen flex flex-col">
     <slot />

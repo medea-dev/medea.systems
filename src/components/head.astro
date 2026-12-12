@@ -1,12 +1,13 @@
 ---
+import { m } from '@/paraglide/messages';
+
 export interface Props {
   title?: string;
   description?: string;
   image?: string;
-  url?: string;
 }
 
-const { title, description, url, image } = Astro.props;
+const { title, description, image } = Astro.props;
 ---
 
 <head>
@@ -15,7 +16,18 @@ const { title, description, url, image } = Astro.props;
 	<link rel="icon" href="/favicon.ico" />
 	<meta name="viewport" content="width=device-width" />
 	<meta name="generator" content={Astro.generator} />
+
   <title>{title ?? "Medea"}</title>
+  <meta name="description" content={description ?? m.page_home_hero_subtitle()} />
+
+  <meta property="og:title" content="{title ?? 'Medea'}" />
+  <meta property="og:description" content={description ?? m.page_home_hero_subtitle()} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={image ?? new URL("og-img.png", Astro.site)} />
+  <meta property="og:url" content="https://medea.systems" />
+  <meta property="og:site_name" content="Medea" />
+
+  <link rel="canonical" href="https://medea.systems" />
 </head>
 
 <script is:inline>

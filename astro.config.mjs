@@ -12,6 +12,8 @@ import react from '@astrojs/react';
 export default defineConfig({
   adapter: cloudflare(),
 
+  site: 'https://medea.systems',
+
   vite: {
     plugins: [
       tailwindcss(),
