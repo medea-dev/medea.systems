@@ -20,7 +20,7 @@ const { title, description, image } = Astro.props;
   <title>{title ?? "Medea"}</title>
   <meta name="description" content={description ?? m.page_home_hero_subtitle()} />
 
-  <meta property="og:title" content="{title ?? 'Medea'}" />
+  <meta property="og:title" content={title ?? 'Medea'} />
   <meta property="og:description" content={description ?? m.page_home_hero_subtitle()} />
   <meta property="og:type" content="website" />
   <meta property="og:image" content={image ?? new URL("og-img.png", Astro.site)} />
