@@ -15,6 +15,7 @@
   --color-primary: var(--color-purple-500);
   --color-primary-foreground: var(--color-white);
   --color-secondary: var(--color-indigo-600);
+  --color-secondary-foreground: var(--color-white);
 
   --background-image-primary-gradient: linear-gradient(90deg, var(--color-purple-500) 0%, var(--color-indigo-500) 100%);
 }
