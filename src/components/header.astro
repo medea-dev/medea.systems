@@ -1,32 +1,36 @@
 ---
+import { HeaderMenu } from '@/components/header-menu.tsx';
 import { buttonVariants } from '@/components/ui/button';
 import ThemeToggle from '@/components/theme-toggle.astro';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
-import { m } from '@/paraglide/messages';
 import { socialLinks } from '@/config';
+import { MobileMenu } from './mobile-menu';
 ---
 
-<header class="flex items-center h-24 px-6 bg-background">
+<header class="flex items-center h-16 md:h-24 px-6 bg-background">
   <div class="flex items-center justify-between w-full max-w-screen-xl mx-auto">
     <div class="flex items-center gap-4">
       <a href="/" class={buttonVariants({ variant: 'ghost', size: 'lg' }) + " flex items-center gap-2 h-10 py-8"}>
-        <img src="/logotype-mixed-dark-text@64h.png" alt="Medea Logo" class="h-10 dark:hidden inline-flex" />
-        <img src="/logotype-mixed-light-text@64h.png" alt="Medea Logo" class="h-10 hidden dark:inline-flex" />
+        <img src="/logotype-mixed-dark-text@64h.png" alt="Medea Logo" class="h-8 md:h-10 dark:hidden inline-flex" />
+        <img src="/logotype-mixed-light-text@64h.png" alt="Medea Logo" class="h-8 md:h-10 hidden dark:inline-flex" />
       </a>
     </div>
 
-    <div class="flex items-center gap-4">
-      <a href="/" class={buttonVariants({ variant: 'ghost' })}>{m.shell_header_home()}</a>
-    </div>
+    <HeaderMenu client:media="(min-width: 768px)" className="hidden md:flex" />
 
     <div class="flex items-center gap-2 text-muted-foreground">
-      <a href={socialLinks.discord} class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
-        <IconBrandDiscord class="size-6" />
-      </a>
-      <a href={socialLinks.github} class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
-        <IconBrandGithub class="size-6" />
-      </a>
+      <div class="hidden md:flex items-center gap-2">
+        <a href={socialLinks.discord} aria-label="Discord" class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+          <IconBrandDiscord class="size-6" />
+        </a>
+        <a href={socialLinks.github} aria-label="GitHub" class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}>
+          <IconBrandGithub class="size-6" />
+        </a>
+      </div>
       <ThemeToggle />
+      <div class="flex md:hidden">
+        <MobileMenu client:media="(max-width: 767px)" />
+      </div>
     </div>
   </div>
 </header>

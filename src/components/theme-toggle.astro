@@ -1,11 +1,12 @@
 ---
 import { IconSun, IconMoon } from '@tabler/icons-astro';
 import { buttonVariants } from './ui/button';
+import { cn } from 'cn';
 ---
 
 <button
   id="tt_btn"
-  class={buttonVariants({ variant: 'ghost', size: 'icon-lg' })}
+  class={cn(buttonVariants({ variant: 'ghost', size: 'icon-lg' }))}
 >
   <span class="hidden dark:inline-flex"><IconSun class="size-6" /></span>
   <span class="inline-flex dark:hidden"><IconMoon class="size-6" /></span>

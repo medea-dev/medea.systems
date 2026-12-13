@@ -5,6 +5,7 @@ import { m } from '../paraglide/messages';
 import { socialLinks } from '../config.ts';
 import { buttonVariants } from '@/components/ui/button';
 import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
+import { cn } from 'cn';
 ---
 
 <Shell>
@@ -25,12 +26,12 @@ import { IconBrandDiscord, IconBrandGithub } from '@tabler/icons-astro';
       </p>
 
       <div class="flex items-center gap-4">
-        <a href={socialLinks.discord} class={buttonVariants({ variant: 'default', size: 'xl' }) + " font-bold!"}>
+        <a href={socialLinks.discord} class={cn(buttonVariants({ variant: 'default', size: 'xl' }), "font-bold!")}>
           <IconBrandDiscord class="size-6" />
           {m.page_home_hero_discord()}
         </a>
 
-        <a href={socialLinks.github} class={buttonVariants({ variant: 'outline', size: 'xl' })}>
+        <a href={socialLinks.github} class={cn(buttonVariants({ variant: 'outline', size: 'xl' }))}>
           <IconBrandGithub class="size-6" />
           {m.page_home_hero_github()}
         </a>

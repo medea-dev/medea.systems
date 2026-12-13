@@ -2,6 +2,14 @@
   "$schema": "https://inlang.com/schema/inlang-message-format",
 
   "shell_header_home": "Home",
+  "shell_header_community": "Community",
+  "shell_header_community__discord__title": "Discord",
+  "shell_header_community__discord__description": "Join our Discord server to chat with the community and keep up to date with progress.",
+  "shell_header_community__rfd__title": "Requests for Discussion",
+  "shell_header_community__rfd__description": "Our governance & architectural documentation, as a living set of documents.",
+
+  "shell_header_mobile_title": "Navigation",
+  "shell_header_mobile_trigger_aria_label": "Open navigation",
 
   "page_home_hero_title": "Enterprise-grade Kubernetes,{#br/}{#em}driven by the community.{/em}",
   "page_home_hero_subtitle": "Medea is an upcoming open-source, immutable, API-driven Linux distribution designed to provide secure, reliable Kubernetes clusters on bare metal.",
