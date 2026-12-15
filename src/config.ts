@@ -20,7 +20,7 @@ export const headerLinks = () => [
       },
       {
         name: m.shell_header_community__rfd__title(),
-        link: socialLinks.github + "/rfd",
+        link: "https://rfd.medea.systems",
         description: m.shell_header_community__rfd__description(),
       },
     ]
