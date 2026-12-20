@@ -3,6 +3,7 @@ import { m } from "./paraglide/messages";
 export const socialLinks = {
   github: 'https://github.com/medea-dev',
   discord: 'https://discord.gg/Gk3UUKnp5r',
+  rfds: 'https://rfd.medea.systems/',
 };
 
 export const headerLinks = () => [
@@ -20,7 +21,7 @@ export const headerLinks = () => [
       },
       {
         name: m.shell_header_community__rfd__title(),
-        link: "https://rfd.medea.systems",
+        link: socialLinks.rfds,
         description: m.shell_header_community__rfd__description(),
       },
     ]
