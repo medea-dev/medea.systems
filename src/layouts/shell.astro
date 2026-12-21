@@ -2,6 +2,7 @@
 import Base, { type Props as BaseProps } from '@/layouts/base.astro';
 import Header from '@/components/header.astro';
 import Footer from '@/components/footer.astro';
+import { banner } from '@/config';
 
 export type Props = BaseProps & {
 }
@@ -10,6 +11,15 @@ const { ...baseProps } = Astro.props;
 ---
 
 <Base {...baseProps}>
+  {banner && (
+    <div class="px-4 pt-4 text-sm justify-center items-center flex">
+      <a href={banner.link} class="rounded-lg bg-purple-300 dark:bg-purple-900 dark:text-primary-foreground text-center py-2 px-4 flex flex-col gap-1 max-w-screen-xl w-full">
+        <span class="font-bold">{banner.title}</span>
+        <span>{banner.text}</span>
+      </a>
+    </div>
+  )}
+
   <Header />
 
   <main class="flex-1 flex flex-col items-center justify-center gap-8 px-4">

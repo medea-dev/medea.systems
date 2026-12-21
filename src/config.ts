@@ -6,6 +6,12 @@ export const socialLinks = {
   rfds: 'https://rfd.medea.systems/',
 };
 
+export const banner = {
+  title: '🎉 RFD 5 (Soft-forking Talos Linux) is published!',
+  text: 'Our latest RFD proposes a soft-fork of Talos Linux to improve security and performance. Read the full proposal by clicking on this banner!',
+  link: socialLinks.rfds + 'rfd/5',
+} as { title: string; text: string; link: string } | null;
+
 export const headerLinks = () => [
   {
     name: m.shell_header_home(),
